@@ -1,6 +1,7 @@
 // src/constants/markingScales.js
 
 export const UG_BANDS = [
+  { id: 'non_submission',     label: 'Non-Submission (0)',             isDefault: false },
   { id: 'fail',               label: 'Fail',                           isDefault: true  },
   { id: 'third',              label: 'Third (42–48)',                   isDefault: true  },
   { id: 'two_two',            label: '2:2 (52–58)',                    isDefault: false },
@@ -8,10 +9,10 @@ export const UG_BANDS = [
   { id: 'first_meets',        label: 'First — Meets Criteria (72–78)', isDefault: true  },
   { id: 'first_publishable',  label: 'First — Publishable (82–88)',    isDefault: false },
   { id: 'first_outstanding',  label: 'First — Outstanding (92–100)',   isDefault: false },
-  { id: 'non_submission',     label: 'Non-Submission (0)',             isDefault: false },
 ]
 
 export const PG_BANDS = [
+  { id: 'non_submission',          label: 'Non-Submission (0)',                    isDefault: false },
   { id: 'fail',                    label: 'Fail',                                  isDefault: true  },
   { id: 'fail_marginal',           label: 'Fail — Marginal (42–48)',               isDefault: false },
   { id: 'pass',                    label: 'Pass (52–58)',                           isDefault: true  },
@@ -19,7 +20,6 @@ export const PG_BANDS = [
   { id: 'distinction_meets',       label: 'Distinction — Meets Criteria (72–78)',  isDefault: true  },
   { id: 'distinction_publishable', label: 'Distinction — Publishable (82–88)',     isDefault: false },
   { id: 'distinction_outstanding', label: 'Distinction — Outstanding (92–100)',    isDefault: false },
-  { id: 'non_submission',          label: 'Non-Submission (0)',                    isDefault: false },
 ]
 
 export const UG_SYSTEM_PROMPT = `You are an assessment design assistant for the University of Portsmouth.
@@ -63,7 +63,9 @@ Respond ONLY with a JSON object, no preamble, in this format:
   "descriptors": {
     "band_id": "descriptor text"
   }
-}`
+}
+
+Use the EXACT band IDs from the user message as JSON keys in the descriptors object. Valid band IDs for UG are: non_submission, fail, third, two_two, two_one, first_meets, first_publishable, first_outstanding.`
 
 export const PG_SYSTEM_PROMPT = `You are an assessment design assistant for the University of Portsmouth.
 Your role is to help academic staff write rubric level descriptors that align precisely with Portsmouth's 2025/26 Postgraduate Categorical Marking Scale.
@@ -106,7 +108,9 @@ Respond ONLY with a JSON object, no preamble, in this format:
   "descriptors": {
     "band_id": "descriptor text"
   }
-}`
+}
+
+Use the EXACT band IDs from the user message as JSON keys in the descriptors object. Valid band IDs for PG are: non_submission, fail, fail_marginal, pass, merit, distinction_meets, distinction_publishable, distinction_outstanding.`
 
 export const BRIEF_SYSTEM_PROMPT = `You are an assessment design assistant for the University of Portsmouth.
 Your role is to extract assessment criteria from an assignment brief.
