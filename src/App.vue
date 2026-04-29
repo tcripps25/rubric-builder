@@ -1,3 +1,4 @@
+<!-- src/App.vue -->
 <template>
-  <div>Loading…</div>
+  <RouterView />
 </template>
