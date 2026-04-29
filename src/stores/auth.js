@@ -30,7 +30,6 @@ export const useAuthStore = defineStore('auth', {
 
   persist: {
     key: 'rubric-builder-auth',
-    storage: localStorage,
     pick: ['token', 'user', 'isAuthenticated'],
   },
 })

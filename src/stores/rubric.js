@@ -159,6 +159,5 @@ export const useRubricStore = defineStore('rubric', {
 
   persist: {
     key: 'rubric-builder-rubric',
-    storage: localStorage,
   },
 })
